@@ -2,7 +2,7 @@
 
 ### Likely high value
 
-* Structs should be allowed to carry named non-virtual methods
+* Structs should be allowed to carry named non-virtual methods.  The poster child for this is to be able to define a Lock structure, to be included by whoever needs it, with acquire and release methods.
 * It would be useful to distinguish between ```@method``` and ```@virtual```
   class methods possibly - depends on how far we can optimize the
   current virtual methods using devirtualization etc.  Also, the
