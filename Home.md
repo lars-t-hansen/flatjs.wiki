@@ -2,6 +2,20 @@
 
 ### Likely medium value
 
+
+* The use of an ```init()``` function is very 1980s' - indeed the pattern
+  comes from Modula-3.  A standard Java/C++ style constructor is
+  probably better.  That also requires a provision for ```super()``` within
+  the constructor.  Of course @new should invoke the constructor
+  automatically, and the constructor needs to invoke the constructors
+  of members.  Structs should allow for constructors.  When allocating
+  an array of structs, struct constructors should be called.  Such a
+  change is compatible with the current system (trivial constructors
+  all the way).
+* A destructor will be useful, since memory management is manual.
+  A destructor would call member destructors and base destructors.
+  Presumably there would be some @delete operator?  (Though see
+  below, re syntax)
 * The ```@flatjs``` syntax conflicts with, or at least can be confused with,
   ES7/TS1.6 decorator syntax.  It may be the other uses of ```@``` are also,
   or even more, problematic, if only because we'd want to be kind to
@@ -10,12 +24,6 @@
   http://littledan.github.io/simd.html,
   https://github.com/johnmccutchan/ecmascript_simd
 * Structs should be allowed to inherit from other structs
-* In-line fixed-length array types, these are effectively unnamed struct
-  types, eg, xs: ```array(int32,10)```.  This more or less falls out
-  when switching to more TypedObject-like syntax.
-* Nested array types, these fit in with in-line fixed-length arrays.
-  This, too, is a straightforward consequence of TypedObject-like
-  syntax.
 * Private properties would be helpful: ```private x : int32```
 * Private methods ditto.
 * Final classes would be helpful (devirtualization, privacy)
@@ -62,8 +70,6 @@
   be necessary for in-line arrays with symbolically defined lengths,
   ```@flatjs const x = 10```.
 * Sliding further, constant expressions.
-* Sliding further still, type aliases: ```@flatjs type X = int32.atomic.Array```,
-  then ```X.set()``` and ```X.get()```.  For that, we really want ```.``` syntax and not ```_``` syntax.
 * String types, maybe?  Easy enough to define a SharedString class
   that references an underlying array, probably.  Doing so would get
   into interesting territory about sharing and refcounting and
