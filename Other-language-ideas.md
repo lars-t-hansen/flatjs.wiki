@@ -21,10 +21,6 @@ Similarly a destructor will be useful, since memory management is manual.   A de
 * Private properties would be helpful: ```private x : int32```
 * Private methods ditto.
 * Final classes would be helpful (devirtualization, privacy)
-* Remove (somehow) the restriction on the use of ```_```.  This may
-  not be too hard in practice, mostly a question of flagging
-  ambiguities to force the use of other names when it becomes
-  a problem.
 
 ### Unclear value / to be resolved
 
@@ -42,9 +38,6 @@ Similarly a destructor will be useful, since memory management is manual.   A de
   ```ClassName.destroy(p, arg, ...)```.  For arrays, it would be
   ```TypeName.array.create(arg, n)``` and
   ```TypeName.array.destroy(p, arg, n)```.
-* Allow the use of ```$``` in identifiers, so that it's possible to
-  create a poor man's private properties, since ```_``` is illegal.
-  Note hash algorithm may have to change.
 * Class constructor and static properties.  Really quite unclear how
   to handle this, since there is no shared-memory representation of
   the class at present.  Clearly it's possible for the runtime to
@@ -67,3 +60,4 @@ Similarly a destructor will be useful, since memory management is manual.   A de
   constant, if it matters
 * Each type object could contain a map of its names to offsets within
   the struct
+* Allow the full unicode range in identifiers
