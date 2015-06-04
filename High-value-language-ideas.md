@@ -21,6 +21,10 @@ Structs are now distinguished from classes in three ways:
 * no virtual methods (this is obvious, given there's no inheritance, but if there were inheritance
   I'd still insist on this to ensure that structs are POD)
 
+However this sort of runs into problems with ```@set``` which you'd expect to take a reference but which can't, really - no way to tell it apart.  Maybe a ``@setRef``` method is the thing.
+
+An alternative is to remove references altogether and just pay (occasionally?) for the copy-out cost.  Now we have appropriate value types.  But I doubt that's quite right.  Or we could follow Pascal and C++ and not distinguish between classes and structs per se but between fields that are pointers and those that are not.  This creates complications and might require a more static language to be safe to use.
+
 ## Clean up the notation
 
 Clean up the type notation uniformly, so that we have ``int32.Array``, this leads directly to
