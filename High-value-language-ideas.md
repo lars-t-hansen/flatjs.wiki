@@ -38,6 +38,8 @@ not, as now,
      SELF.expectUpdate_spaceAvailable(probe, remaining);
 ```
 
-Introduce type aliases: ```@flatjs type X = int32.atomic.Array```,  then ```X.set()``` and ```X.get()```.  This will help reduce clutter.
+Finally, make ```_``` and ```$``` available in identifiers - to serve as a poor man's "private" signifier, if nothing else.  (Ideally, make all Unicode letters available.)
 
-Finally, make ```_``` and ```$``` available in identifiers - to serve as a poor man's "private" signifier, if nothing else.
+## Type aliases
+
+Introduce type aliases: ```@flatjs type X = int32.atomic.Array```,  then ```X.set()``` and ```X.get()```.  This will reduce clutter significantly.
