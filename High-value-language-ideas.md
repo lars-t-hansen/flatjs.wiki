@@ -26,7 +26,7 @@ Structs are now distinguished from classes in three ways:
 Clean up the type notation uniformly, so that we have ``int32.Array``, this leads directly to
 support for arrays of atomics (``int32.atomic.Array``) and nested arrays (```T.Array(n).Array```)
 and perhaps even array fields (```fld : T.Array(10)```).  Look to TypedObjects,
-ttp://wiki.ecmascript.org/doku.php?id=harmony:typed_objects.
+<http://wiki.ecmascript.org/doku.php?id=harmony:typed_objects>.
 
 Generalize the syntax by moving from underscore to dot notation, and suffixing the operation, with
 load implicit and store implicit if followed by the assignment operator.  That is, we write
