@@ -1,49 +1,5 @@
 ## Language ideas to investigate
 
-### Likely high value
-
-* Structs should be allowed to carry named non-virtual methods.  The poster child for this is to be able to define a Lock structure, to be included by whoever needs it, with acquire and release methods.  At the same time, this puts even more pressure on figuring out what to do about references, since these methods will all need a reference to the "value" that the lock represents.
-* It would be useful to distinguish between ```@method``` and ```@virtual```
-  class methods possibly - depends on how far we can optimize the
-  current virtual methods using devirtualization etc.  Also, the
-  special case of the init function is regrettable.
-* The use of an ```init()``` function is very 1980s' - indeed the pattern
-  comes from Modula-3.  A standard Java/C++ style constructor is
-  probably better.  That also requires a provision for ```super()``` within
-  the constructor.  Of course @new should invoke the constructor
-  automatically, and the constructor needs to invoke the constructors
-  of members.  Structs should allow for constructors.  When allocating
-  an array of structs, struct constructors should be called.  Such a
-  change is compatible with the current system (trivial constructors
-  all the way).
-* A destructor will be useful, since memory management is manual.
-  A destructor would call member destructors and base destructors.
-  Presumably there would be some @delete operator?  (Though see
-  below, re syntax)
-* (Issue #18) Follow TypedObject more closely: Consider ```int32.atomic``` as
-  naming the atomic int32 type.  ```T.Array``` would be an array of T
-  (capitalized because TypedObject does so).  ```T.Array(10).Array``` is a
-  nice representation of array-of-array.  So we'd have
-  ```T.Array.set(p,k,v)```.  We'd have ```@new int32.Array(10)```, ```@new int32.atomic.Array(10)```.
-  The accessor syntax is clunky but for
-  common cases no worse than what we have now, and clearly more
-  general.  See: http://wiki.ecmascript.org/doku.php?id=harmony:typed_objects
-* Consider generalizing syntax etc in the following way.  Instead of
-  writing ```T.x_y_z(p)``` for a subreference, write ```T.x.y.z(p)```.  Expand it in
-  the same way (and now _ is allowed, maybe, though it's needed for
-  all other operations).  Consider also that with dot notation it
-  becomes natural for the operation to come last, eg,
-  ```
-     SELF.spaceAvailable.expectUpdate(probe, remaining)
-  ```
-  not, as now,
-  ```
-     SELF.expectUpdate_spaceAvailable(probe, remaining);
-  ```
-  Note also that with type aliases (see below), it is effectively
-  necessary for the operation to come last, after a final ".".
-
-
 ### Likely medium value
 
 * The ```@flatjs``` syntax conflicts with, or at least can be confused with,
