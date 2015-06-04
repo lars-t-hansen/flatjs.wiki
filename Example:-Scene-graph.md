@@ -20,7 +20,7 @@ A full ray tracer using this kind of structure is in demo/ray0.
 } @end
 
 @flatjs class Object {
-    @method intersectsWith(SELF, otherObject) {
+    @virtual intersectsWith(SELF, otherObject) {
         throw "Pure"
     }
 } @end
@@ -35,7 +35,7 @@ A full ray tracer using this kind of structure is in demo/ray0.
         return SELF
     }
 
-    @method intersectWith(SELF, otherObject) { ... }
+    @virtual intersectWith(SELF, otherObject) { ... }
 } @end
 
 @flatjs class Triangle extends Object {
@@ -50,7 +50,7 @@ A full ray tracer using this kind of structure is in demo/ray0.
        return SELF
     }
 
-    @method intersectWith(SELF, otherObject) { ... }
+    @virtual intersectWith(SELF, otherObject) { ... }
 } @end
 
 var objs = @new array(Object, 100)
