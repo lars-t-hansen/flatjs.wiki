@@ -1,11 +1,5 @@
 The current high value language ideas are the following, largely in the order they should be implemented but there are various dependencies.
 
-## Distinguish virtuals and non-virtuals
-
-Require virtual methods to be defined with ```@virtual```, not ```@method```, which will be reserved for non-virtual methods (incompatible change).
-
-Remove the special case for the ```init()``` function, it will normally be defined with ```@method``` and needs no special support.
-
 ## Clean up what a struct is
 
 Get rid of the impotent "no pointers to structs" rule, and clean up the notion of reference: we should be able to create a reference to anything, even to primitive fields and pointer fields and array elements of any type in any array.
