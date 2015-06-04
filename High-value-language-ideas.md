@@ -39,3 +39,5 @@ not, as now,
 ```
 
 Introduce type aliases: ```@flatjs type X = int32.atomic.Array```,  then ```X.set()``` and ```X.get()```.  This will help reduce clutter.
+
+Finally, make ```_``` and ```$``` available in identifiers - to serve as a poor man's "private" signifier, if nothing else.
