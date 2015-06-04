@@ -20,3 +20,5 @@ The current high value ideas are:
   ```
      SELF.expectUpdate_spaceAvailable(probe, remaining);
   ```
+* Introduce type aliases: ```@flatjs type X = int32.atomic.Array```,
+  then ```X.set()``` and ```X.get()```.  This will help reduce clutter.
