@@ -1,6 +1,6 @@
 Grab bag of language features of unknown value or utility.
 
-### Constructor and destructor
+## Constructor and destructor
 
 The use of an ```init()``` function is very 1980s' - indeed the pattern comes from Modula-3.  A standard Java/C++ style constructor is probably better, introduced by ```@constructor```.  Structs should also allow for constructors.  The ```@new``` operator invokes the constructor (and for each element, in an array of structs).
 
@@ -8,7 +8,7 @@ However, there are several complications.  There must be a provision for a ```su
 
 Similarly a destructor will be useful, since memory management is manual.   A destructor would call member destructors and base destructors.  Presumably there would a ```@delete``` operator.
 
-### Other things
+## Grab bag
 
 * The ```@flatjs``` syntax conflicts with, or at least can be confused with,
   ES7/TS1.6 decorator syntax.  It may be the other uses of ```@``` are also,
@@ -21,9 +21,6 @@ Similarly a destructor will be useful, since memory management is manual.   A de
 * Private properties would be helpful: ```private x : int32```
 * Private methods ditto.
 * Final classes would be helpful (devirtualization, privacy)
-
-### Unclear value / to be resolved
-
 * In some of the SIMD work there's mention of Float32x4Array and
   operations on that, although there's nothing in the SIMD spec and
   nothing in Firefox.  Right now, float32x4.array is just a float32
@@ -44,8 +41,6 @@ Similarly a destructor will be useful, since memory management is manual.   A de
   create such a representation lazily, and to invoke the class
   constructor the first time etc.  A static property would then
   live in such a shared class object.
-* Static methods only make sense once we have private fields and
-  private methods, I think.
 * Once you have a macro processor that replaces instances of
   TypeName.propname with anything else, it's a short slide down the
   slippery slope to add enums and compile-time constants (which would
@@ -60,4 +55,7 @@ Similarly a destructor will be useful, since memory management is manual.   A de
   constant, if it matters
 * Each type object could contain a map of its names to offsets within
   the struct
-* Allow the full unicode range in identifiers
+
+## Observations
+
+Static methods can currently be implemented by just storing methods (with unique names) into the class object, or for that matter, just having global functions - all information is public anyway.  Once we have private fields and methods in the classes that might change, and obviously if we get some kind of class constructor / class static property idea.
