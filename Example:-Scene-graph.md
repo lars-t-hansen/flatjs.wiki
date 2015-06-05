@@ -55,7 +55,7 @@ A full ray tracer using this kind of structure is in demo/ray0.
 
 var objs = @new array(Object, 100)
 var next = 0;
-Object.array_set(objs, next++, Sphere.init(@new Sphere, {x:10, y:10, z:20}, 1.5))
-Object.array_set(objs, next++, Triangle.init(@new Triangle, {x:5, y:5, z:0}, {x:4, y:4, z:0}, {x:3, y:3, z:0}))
-console.log(Object.intersectWith(Object.array_ref(objs, 0), Object.array_ref(objs, 1)))
+Object.Array.setAt(objs, next++, Sphere.init(@new Sphere, {x:10, y:10, z:20}, 1.5))
+Object.Array.setAt(objs, next++, Triangle.init(@new Triangle, {x:5, y:5, z:0}, {x:4, y:4, z:0}, {x:3, y:3, z:0}))
+console.log(Object.intersectWith(Object.Array.at(objs, 0), Object.Array.at(objs, 1)))
 ```
