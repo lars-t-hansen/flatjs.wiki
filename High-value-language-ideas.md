@@ -19,25 +19,6 @@ However this sort of runs into problems with ```@set``` which you'd expect to ta
 
 (An alternative is to remove references altogether and just pay (occasionally?) for the copy-out cost.  Now we will have appropriate value types.  But I doubt that's quite right.  Or we could follow Pascal and C++ and not distinguish between classes and structs per se but between fields that are pointers and those that are not.  This creates complications and might require a more static language to be safe to use.  I don't want to do this if I don't have to.)
 
-## Clean up the notation
-
-Clean up the type notation uniformly, so that we have ``int32.Array``, this leads directly to
-support for arrays of atomics (``int32.atomic.Array``) and nested arrays (```T.Array(n).Array```)
-and perhaps even array fields (```fld : T.Array(10)```).  Look to TypedObjects,
-<http://wiki.ecmascript.org/doku.php?id=harmony:typed_objects>.
-
-Generalize the syntax by moving from underscore to dot notation, and suffixing the operation, with
-load implicit and store implicit if followed by the assignment operator.  That is, we write
-```
-     SELF.spaceAvailable.expectUpdate(probe, remaining)
-```
-not, as now,
-```
-     SELF.expectUpdate_spaceAvailable(probe, remaining);
-```
-
-Finally, make ```_``` and ```$``` available in identifiers - to serve as a poor man's "private" signifier, if nothing else.  (Ideally, make all Unicode letters available.)
-
 ## Type aliases
 
 Introduce type aliases: ```@flatjs type X = int32.atomic.Array```,  then ```X.set()``` and ```X.get()```.  This will reduce clutter significantly.
