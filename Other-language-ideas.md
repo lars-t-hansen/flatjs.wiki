@@ -10,9 +10,6 @@ Similarly a destructor will be useful, since memory management is manual.   A de
 
 ### Other things
 
-* Inside a method body, ```this``` is undefined.  I think it should refer to the class object, and that
-  SELF method calls should not replace SELF by the class name, but by ```this```.  I suspect this would
-  be a performance win, and it's in any case quite clean.
 * The ```@flatjs``` syntax conflicts with, or at least can be confused with,
   ES7/TS1.6 decorator syntax.  It may be the other uses of ```@``` are also,
   or even more, problematic, if only because we'd want to be kind to
