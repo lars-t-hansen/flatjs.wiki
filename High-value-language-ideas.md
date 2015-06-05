@@ -1,5 +1,21 @@
 The current high value language ideas are the following, largely in the order they should be implemented but there are various dependencies.
 
+## FlatJS types should be JS types, too
+
+The type object for struct S should be a JavaScript constructor called S which when invoked with ```new``` returns an empty object (possibly with sane default values for the fields of S, but that's at most an optimization).
+
+Similarly the type object for class C, and in addition, if C derives from B then we'd like C's prototype object to be a B.  (This introduces an ordering dependency I was hoping to avoid, but basically, it means that when the class object for C is created, the class object for B must already exist.)
+
+The purpose here is to set things up for automating front objects and to get rid of getters and setters in FlatJS structs.
+
+When a struct is read as a unit, we want the resulting object automatically to be an instance of the class object with a field for each property containing a similarly read value.  With this change there's really not much reason at all to hang onto getters and setters, perhaps they can be optional (for when special types must be constructed - seems useful).
+
+There should be an operation on the type object for FlatJS class C called "view" (maybe, or "fromPointer" maybe) that takes a shared-memory pointer to a C instance and returns a new C front object instance.  It can even error check.  That instance should have a getter called "pointer" (maybe) or "toPointer" (maybe) that gets that pointer out of the front object.
+
+The front object should have getters and setters for direct properties, and trampolines for the methods, of the underlying shared class.
+
+The purpose here is not high performance, but the ability of shared objects to fit somewhat better into JS programs.  (Of course, without finalization there can be no useful shared storage management, but what can you do.)
+
 ## Clean up what a struct is
 
 Get rid of the impotent "no pointers to structs" rule, and clean up the notion of reference: we should be able to create a reference to anything, even to primitive fields and pointer fields and array elements of any type in any array.
