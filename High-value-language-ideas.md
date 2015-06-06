@@ -1,18 +1,5 @@
 The current high value language ideas are the following, largely in the order they should be implemented but there are various dependencies.
 
-## Clean up what a struct is
-
-Get rid of the impotent "no pointers to structs" rule, and clean up the notion of reference: we should be able to create a reference to anything, even to primitive fields and pointer fields and array elements of any type in any array.
-
-Allow structs and primitives to be allocated on the heap with ```@new```.
-
-Structs are now distinguished from classes in three ways:
-
-* inlined in a parent object / have a value-like nature (this is essential)
-* no inheritance (this is arbitrary and should probably be fixed)
-* no virtual methods (this is obvious, given there's no inheritance, but if there were inheritance
-  I'd still insist on this to ensure that structs are POD)
-
 ## Type aliases
 
 Introduce type aliases: ```@flatjs type X = int32.atomic.Array```,  then ```X.set()``` and ```X.get()```.  This will reduce clutter significantly.
