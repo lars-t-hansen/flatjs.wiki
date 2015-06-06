@@ -56,6 +56,10 @@ However, there are several complications.  There must be a provision for a ```su
 
 Similarly a destructor will be useful, since memory management is manual.   A destructor would call member destructors and base destructors.  Presumably there would a ```@delete``` operator.
 
+### Structure inheritance
+
+On the one hand this is unproblematic: there are no virtual methods, fields may not overlap.  On the other hand, is there enough utility?  Not clear that there is.
+
 ## Grab bag of ideas not yet worked out
 
 * The ```@flatjs``` syntax conflicts with, or at least can be confused with,
@@ -65,7 +69,6 @@ Similarly a destructor will be useful, since memory management is manual.   A de
 * More SIMD types, as they become available.  See:
   http://littledan.github.io/simd.html,
   https://github.com/johnmccutchan/ecmascript_simd
-* Structs should be allowed to inherit from other structs
 * Private properties would be helpful: ```private x : int32```
 * Private methods ditto.
 * Final classes would be helpful (devirtualization, privacy)
