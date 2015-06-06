@@ -12,7 +12,7 @@ When a struct is read as a unit, we want the resulting object automatically to b
 
 There should be an operation on the type object for FlatJS class C called "view" (maybe, or "fromPointer" maybe) that takes a shared-memory pointer to a C instance and returns a new C front object instance.  It can even error check.  That instance should have a getter called "pointer" (maybe) or "toPointer" (maybe) that gets that pointer out of the front object.
 
-The front object should have getters and setters for direct properties, and trampolines for the methods, of the underlying shared class.
+The front object should have getters and setters for direct properties, and trampolines for the methods, of the underlying shared class.  (Note, though, that that does not necessarily make sense with methods on structs, since those are copied into JS memory.  Consider Lock as an example.  Perhaps this leads to a situation where some structs are not copyable ("we have a directive for that"), which further blurs the notion of what a struct is.)
 
 The purpose here is not high performance, but the ability of shared objects to fit somewhat better into JS programs.  (Of course, without finalization there can be no useful shared storage management, but what can you do.)
 
