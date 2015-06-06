@@ -1,6 +1,54 @@
-Grab bag of language features of unknown value or utility.
+Discussion of language features of unknown value or utility.
 
-## Constructor and destructor
+## Elaborated ideas - desired
+
+### Multi-dimensional arrays
+
+Consider:
+```
+@flatjs type Grid = int32.Array(*,10)
+var v = @new Grid(5)  // 5 rows, 10 columns
+var q = Grid.at(v, 3, 7)
+Grid.setAt(v, 1, 9, x)
+```
+or even
+```
+@flatjs type Grid = int32.Array(*,*)
+var v = @new Grid(5,8) // 5 rows, 8 columns
+```
+In 1D array types, ```(*)``` is implicit, and this is just generalized for higher dimensions.
+
+In this situation, an array must carry size information.  It probably needs to do that anyway.  If the type can carry the size of the inner dimensions then constants should be generated into accessor code.
+
+### Elaborated ideas - inconclusive
+
+### In-line arrays
+
+In classes and structures it should be possible to declare arrays that are inline fields.  For example,
+```
+@flatjs class C {
+    xs: int32.Array(10)
+} @end
+```
+In this scenario, a bare reference to C.xs should probably be rejected (for now); use ```C.xs.ref(p)``` to get a reference to the array field.  ```C.xs.at(p,n)``` reads an element.
+
+### Static methods
+
+Static methods can currently be implemented by just storing methods (with unique names) into the class object, or for that matter, just having global functions - all information is public anyway.  Once we have private fields and methods in the classes that might change, and obviously if we get some kind of class constructor / class static property idea.
+
+### Arrays of arrays
+
+"Arrays of arrays" are of questionable value.  It is probably desirable to generalize array creation syntax so that we can say ```@new T.Array.Array(10)``` to allocate an array of 10 pointers whose types are technically ```T.Array```, but it's not obvious that accessor syntax should follow, unless we start implementing a lot more dynamic type checking.
+
+Type aliasing syntax might change that calculus, since if I can define
+```
+@flatjs type Grid = T.Array.Array;
+var v = @new Grid(10);
+p = Grid.at(v, 3)
+```
+then it is desirable to generalize the syntax to make sense of the above.  But enforcing it is tricky.
+
+### Constructor and destructor
 
 The use of an ```init()``` function is very 1980s' - indeed the pattern comes from Modula-3.  A standard Java/C++ style constructor is probably better, introduced by ```@constructor```.  Structs should also allow for constructors.  The ```@new``` operator invokes the constructor (and for each element, in an array of structs).
 
@@ -8,7 +56,7 @@ However, there are several complications.  There must be a provision for a ```su
 
 Similarly a destructor will be useful, since memory management is manual.   A destructor would call member destructors and base destructors.  Presumably there would a ```@delete``` operator.
 
-## Grab bag
+## Grab bag of ideas not yet worked out
 
 * The ```@flatjs``` syntax conflicts with, or at least can be confused with,
   ES7/TS1.6 decorator syntax.  It may be the other uses of ```@``` are also,
@@ -55,7 +103,3 @@ Similarly a destructor will be useful, since memory management is manual.   A de
   constant, if it matters
 * Each type object could contain a map of its names to offsets within
   the struct
-
-## Observations
-
-Static methods can currently be implemented by just storing methods (with unique names) into the class object, or for that matter, just having global functions - all information is public anyway.  Once we have private fields and methods in the classes that might change, and obviously if we get some kind of class constructor / class static property idea.
