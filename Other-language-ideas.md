@@ -74,10 +74,7 @@ Similarly a destructor will be useful, since memory management is manual.   A de
   nothing in Firefox.  Right now, float32x4.array is just a float32
   array, which will be a compatibility issue(?) if the new view
   type is ever added.
-* The one-argument ```@set``` and the no-argument ```@get``` are most easily
-  generated from the field-wise getters and setters, so maybe
-  the syntax is ```@get``` generate and ```@set``` generate, to make them happen
-  with default behavior?
+* Should it be possible to disable getters and setters with a directive?  Consider "Lock", which cannot meaningfully be copied out as a value.
 * There's really no reason to stick with ```@new``` and ```@delete```, the
   syntax could be ```ClassName.create(arg, ...)``` and
   ```ClassName.destroy(p, arg, ...)```.  For arrays, it would be
