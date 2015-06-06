@@ -4,8 +4,6 @@ The current high value language ideas are the following, largely in the order th
 
 Get rid of the impotent "no pointers to structs" rule, and clean up the notion of reference: we should be able to create a reference to anything, even to primitive fields and pointer fields and array elements of any type in any array.
 
-Allow structs to carry non-virtual methods with ```@method```.  The poster child for this is a ```Lock``` structure with methods called ```acquire()``` and ```release()```, to be reused inside other objects.
-
 Allow structs and primitives to be allocated on the heap with ```@new```.
 
 Structs are now distinguished from classes in three ways:
