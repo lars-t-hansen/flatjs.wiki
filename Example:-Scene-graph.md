@@ -2,7 +2,7 @@
 
 A simplified scene graph (game, ray tracer) might look like the following, if we use a structure (rather than a float32x4) to represent a point.
 
-The example illustrates the following: A ```@set``` method on a structure to copy in values from a JS datum; the SELF shorthands to reference fields within methods; allocation and init methods; inheritance and virtual methods; method calls including virtual calls.
+The example illustrates the following: The SELF shorthands to reference fields within methods; allocation and init methods; inheritance and virtual methods; method calls including virtual calls.
 
 A full ray tracer using this kind of structure is in demo/ray0.
 
@@ -11,12 +11,6 @@ A full ray tracer using this kind of structure is in demo/ray0.
     x:float64
     y:float64
     z:float64
-
-    @set(SELF, v) {
-       SELF.x = v.x
-       SELF.y = v.y
-       SELF.z = v.z
-    }
 } @end
 
 @flatjs class Object {
