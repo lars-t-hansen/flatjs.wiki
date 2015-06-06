@@ -47,7 +47,7 @@ A full ray tracer using this kind of structure is in demo/ray0.
     @virtual intersectWith(SELF, otherObject) { ... }
 } @end
 
-var objs = @new array(Object, 100)
+var objs = @new Object.Array(100)
 var next = 0;
 Object.Array.setAt(objs, next++, Sphere.init(@new Sphere, {x:10, y:10, z:20}, 1.5))
 Object.Array.setAt(objs, next++, Triangle.init(@new Triangle, {x:5, y:5, z:0}, {x:4, y:4, z:0}, {x:3, y:3, z:0}))
