@@ -60,6 +60,11 @@ Similarly a destructor will be useful, since memory management is manual.   A de
 
 On the one hand this is unproblematic: there are no virtual methods, fields may not overlap.  On the other hand, is there enough utility?  Not clear that there is.
 
+### On-line compilation
+
+Is there any way that the compiler can just be dropped into a web page and can act on (selected) loaded scripts?  The problem is mainly with the macro substitution, since that requires rewriting text.  Should experiment with generating functions instead - for those functions that are actually used.  If the performance is OK then why not.  But that does not help with SELF macros.
+
+
 ## Grab bag of ideas not yet worked out
 
 * The ```@flatjs``` syntax conflicts with, or at least can be confused with,
