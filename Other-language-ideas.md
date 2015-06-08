@@ -60,11 +60,6 @@ Similarly a destructor will be useful, since memory management is manual.   A de
 
 On the one hand this is unproblematic: there are no virtual methods, fields may not overlap.  On the other hand, is there enough utility?  Not clear that there is.
 
-### On-line compilation
-
-Is there any way that the compiler can just be dropped into a web page and can act on (selected) loaded scripts?  The problem is mainly with the macro substitution, since that requires rewriting text.  Should experiment with generating functions instead - for those functions that are actually used.  If the performance is OK then why not.  But that does not help with SELF macros.
-
-
 ## Grab bag of ideas not yet worked out
 
 * The ```@flatjs``` syntax conflicts with, or at least can be confused with,
@@ -108,3 +103,23 @@ Is there any way that the compiler can just be dropped into a web page and can a
   constant, if it matters
 * Each type object could contain a map of its names to offsets within
   the struct
+
+## Completely blue sky
+
+### On-line compilation
+
+Is there any way that the compiler can just be dropped into a web page and can act on (selected) loaded scripts?  The problem is mainly with the macro substitution, since that requires rewriting text.  Should experiment with generating functions instead - for those functions that are actually used.  If the performance is OK then why not.  But that does not help with SELF macros.
+
+### Multiple heaps
+
+Clearly it would be desirable for library building to be able to have multiple heaps - it makes libraries composable without needing a lot of coordination for initial heap sizing.
+
+There are several things that stand in the way of that.  One is mutable fields in the FlatJS object and global variables for the memory arrays.  (Really the same thing - global state.)
+
+The only variable in FlatJS is the type map, it seems easy to fix that with some kind of compiler option that says which "namespace" the type belongs to, and then we use a variable keyed on the namespace name.
+
+But fixing the memory arrays means baking the memory arrays into each type object, probably, or at least binding them to the methods somehow (probably not good enough - consider global functions).  That baking-in may lead to a slowdown, don't know how bad it'll be.
+
+Another problem then comes up, namely, that programs in disjoint heaps can't share types.
+
+Maybe the type objects can be namespaced too.  More complication.
