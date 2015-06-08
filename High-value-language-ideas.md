@@ -19,4 +19,4 @@ Clearly picking up speed on the slippery slope here, but there is going to be en
 
 ## this as a shorthand for SELF
 
-When porting code there will be rather a lot of replacements of ```this``` with ```SELF``` - for little good reason, it seems to me.  It may be that it should be an option to make this substitution behind the scenes.  (After which, presumably, SELF goes away and ```this``` is used everywhere.  We'll see.)
+When porting code there will be rather a lot of replacements of ```this``` with ```SELF``` - for little good reason, it seems to me.  It may be that it should be an option to make this substitution behind the scenes.  (After which, presumably, SELF goes away and ```this``` is used everywhere.  We'll see.  One thought is that lowercase ```this``` means SELF within the method body, but that some token is still needed in the parameter list to remind everyone that there is a value being passed explicitly.  That token is SELF now but could be THIS, in uppercase, or (radically) this, in lower case.)
