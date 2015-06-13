@@ -60,6 +60,7 @@ Similarly a destructor will be useful, since memory management is manual.   A de
 
 On the one hand this is unproblematic: there are no virtual methods, fields may not overlap.  On the other hand, is there enough utility?  Not clear that there is.
 
+
 ## Grab bag of ideas not yet worked out
 
 * The ```@flatjs``` syntax conflicts with, or at least can be confused with,
