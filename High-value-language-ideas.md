@@ -35,6 +35,12 @@ function f(@let y:Surface) ...
 
 It would also be useful to allow these annotations on members of ES6 and TypeScript classes, but that's potentially much harder to implement properly.
 
+Actually there's a generic solution: Anywhere in any kind of brace-enclosed "block" or at the top level, do this:
+```
+@flatjs name:Type
+```
+This declares "name" to have the given FlatJS type until the end of the block/program and hence name.whatever becomes subject to macro expansion in exactly the same way as SELF.whatever.  It can be used after the fact and on non-local names (names in outer scopes).  With this in the quiver, other forms such as ```@let``` can be introduced as sugar for the fundamental form, and where the sugar doesn't work we can do without it.
+
 ## Array syntax
 
 Clearly picking up speed on the slippery slope here, but there is going to be enough type information available within methods to handle normal array syntax there:
