@@ -21,6 +21,15 @@ v = objs.at(10)
 objs.setAt(10,v)
 ```
 
+It would also be useful to allow these annotations on formal parameters, but the syntax is tricky.  Perhaps allow the '@' to be applied to the type, or use '@:' as the annotation syntax.  So:
+```
+let objs @: int32.Array
+...
+function f(SELF, y@:Surface) { ... }
+```
+
+It would also be useful to allow these annotations on members of ES6 and TypeScript classes, but that's potentially much harder to implement properly.
+
 ## Array syntax
 
 Clearly picking up speed on the slippery slope here, but there is going to be enough type information available within methods to handle normal array syntax there:
