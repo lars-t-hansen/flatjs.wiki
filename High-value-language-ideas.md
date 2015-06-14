@@ -25,7 +25,12 @@ It would also be useful to allow these annotations on formal parameters, but the
 ```
 let objs @: int32.Array
 ...
-function f(SELF, y@:Surface) { ... }
+function f(y@:Surface) { ... }
+```
+or perhaps make ```@``` available as a keyword within the parameter list, by itself or with let, like this:
+```
+function f(@y:Surface) ...
+function f(@let y:Surface) ...
 ```
 
 It would also be useful to allow these annotations on members of ES6 and TypeScript classes, but that's potentially much harder to implement properly.
