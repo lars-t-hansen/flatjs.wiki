@@ -60,6 +60,11 @@ Similarly a destructor will be useful, since memory management is manual.   A de
 
 On the one hand this is unproblematic: there are no virtual methods, fields may not overlap.  On the other hand, is there enough utility?  Not clear that there is.
 
+### Move virtual methods to front objects
+
+Virtual methods are currently implemented as static methods that do a class-ID based dispatch to the proper implementation method.  Suppose instead that a lookup of the class-ID in a table results in the type object for the object, and that we then call the method on that object.  Since the prototype relationship of the type objects corresponds to the type relationship of the cflat objects, method override has its normal form (first method found in a prototype chain is the one that's invoked).
+
+For virtuals that have to distinguish many cases such lookup might well be faster, but the purpose is really to move method calls back into the JS realm, where methods are patchable and behave normally.
 
 ## Grab bag of ideas not yet worked out
 
